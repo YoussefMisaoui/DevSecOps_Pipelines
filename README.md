@@ -1,58 +1,48 @@
-# DevSecOps Semester Project
+# Projet DevSecOps - Pipelines CI/CD securises
 
-This repository groups the CI/CD and DevSecOps work completed during the semester for a Zero-Trust Vault application.
+Ce depot regroupe le travail DevSecOps realise autour d'une application **Zero-Trust Vault**. Il presente une chaine de livraison complete, depuis les controles de qualite jusqu'au deploiement, avec une attention particuliere portee a l'automatisation, a la securite applicative et a la collecte de preuves.
 
-The project demonstrates a full delivery chain:
+## Objectifs du projet
 
-- CI quality gates for a FastAPI backend and React frontend.
-- GitLab CI/CD stages for linting, tests, SAST, Docker image build, container scanning, DAST, and deployment.
-- Security tooling with SonarQube, Trivy, OWASP ZAP, Filebeat, Elasticsearch, Kibana, and a SecOps automation bot.
-- Docker Compose deployment for the local/staging environment.
-- Kubernetes manifests for a cluster deployment model.
-- Automation scripts for repeatable build, scan, evidence collection, and deployment tasks.
-- One global final report, including a detailed LaTeX source file in `docs/rapport_final.tex`.
+- Automatiser les etapes CI/CD : lint, tests, analyse statique, construction d'images, scans de securite, DAST et deploiement.
+- Integrer des outils DevSecOps comme SonarQube, Trivy, OWASP ZAP, Filebeat, Elasticsearch et Kibana.
+- Fournir une base executable avec backend, frontend, bot SecOps, Docker Compose et manifests Kubernetes.
+- Documenter les resultats avec des captures d'ecran et des rapports exploitables.
 
-The application source directories `app/`, `frontend/`, and `secops-bot/` are also included so the Docker, CI/CD, and deployment files can be executed from this folder as a standalone repository.
-
-## Repository Structure
+## Structure du depot
 
 ```text
-devsecops-project/
-├── Pipeline1/
-├── Pipeline2/
-├── Pipeline3/
-├── Pipeline4/
-├── Pipeline5/
-├── scripts/
-├── docker/
-├── kubernetes/
-├── screenshots/
-├── docs/
-│   ├── rapport_final.html
-│   ├── rapport_final.md
-│   ├── rapport_final.pdf
-│   └── rapport_final.tex
-├── app/
-├── frontend/
-├── secops-bot/
-├── .gitlab-ci.yml
-├── docker-compose.yml
-└── README.md
+.
+|-- app/                 # Backend applicatif
+|-- frontend/            # Interface utilisateur
+|-- secops-bot/          # Bot d'alerte et d'automatisation SecOps
+|-- Pipeline1/           # Qualite, lint et tests unitaires
+|-- Pipeline2/           # SAST, qualite du code et controles de dependances
+|-- Pipeline3/           # Build Docker et scan d'images
+|-- Pipeline4/           # DAST, supervision et journalisation
+|-- Pipeline5/           # Deploiement et automatisation
+|-- docker/              # Configuration Docker
+|-- kubernetes/          # Manifests Kubernetes
+|-- screenshots/         # Preuves visuelles des executions
+|-- scripts/             # Scripts de build, scan et deploiement
+|-- .gitlab-ci.yml       # Pipeline CI/CD GitLab
+|-- docker-compose.yml   # Environnement local ou de demonstration
+`-- README.md
 ```
 
-## Pipeline Overview
+## Vue d'ensemble des pipelines
 
-| Folder | Pipeline | Objective |
+| Dossier | Role | Objectif |
 | --- | --- | --- |
-| `Pipeline1/` | CI quality and unit tests | Install dependencies, lint source code, run tests, export coverage. |
-| `Pipeline2/` | SAST and code quality | Run static analysis with SonarQube and secret/dependency checks. |
-| `Pipeline3/` | Docker build and container scan | Build application images and scan them with Trivy. |
-| `Pipeline4/` | DAST and monitoring | Run OWASP ZAP against the deployed frontend and collect runtime logs with ELK. |
-| `Pipeline5/` | Deployment and automation | Deploy with Docker Compose or Kubernetes and automate SecOps checks. |
+| `Pipeline1/` | CI et qualite | Installer les dependances, lancer le lint, executer les tests et produire la couverture. |
+| `Pipeline2/` | SAST et controles securite | Analyser le code avec SonarQube et verifier les secrets ou dependances sensibles. |
+| `Pipeline3/` | Conteneurisation | Construire les images Docker et les scanner avec Trivy. |
+| `Pipeline4/` | DAST et monitoring | Tester l'application avec OWASP ZAP et collecter les logs via la stack ELK. |
+| `Pipeline5/` | Deploiement | Deployer avec Docker Compose ou Kubernetes et automatiser les controles SecOps. |
 
-## Quick Start
+## Demarrage rapide
 
-From this directory:
+Depuis la racine du depot :
 
 ```bash
 ./scripts/build-images.sh
@@ -60,20 +50,20 @@ From this directory:
 docker compose up -d
 ```
 
-For Kubernetes:
+Pour deployer sur Kubernetes :
 
 ```bash
 kubectl apply -k kubernetes/
 ```
 
-## Main Deliverable
+## Preuves et rapports
 
-The final report is available at:
+Les captures d'ecran attendues sont decrites dans `screenshots/README.md`. Elles servent a documenter l'execution des pipelines, les resultats des scans, le deploiement et la supervision.
 
-- `docs/rapport_final.tex`
-- `docs/rapport_final.pdf`
-- `docs/rapport_final.md`
-- `docs/rapport_final.html`
-- `docs/secops_bot_alarm_report.tex`
+Les rapports presents a la racine du depot completent ces preuves et permettent de presenter les resultats du projet.
 
-The LaTeX files are the detailed editable report sources. Compile them with `pdflatex` on a machine that has a LaTeX distribution installed.
+## Contribution
+
+- Decrire clairement les changements dans chaque Pull Request.
+- Ajouter ou mettre a jour les captures d'ecran lorsqu'un pipeline, un scan ou un deploiement est modifie.
+- Verifier les scripts localement avant de pousser une nouvelle version.

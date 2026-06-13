@@ -1,17 +1,32 @@
-# Screenshot Evidence
+# Captures d'ecran - Preuves visuelles
 
-Add the final screenshots with the following names before submission:
+Ce dossier contient les captures d'ecran utilisees pour documenter les pipelines, les analyses de securite, les deploiements et la supervision du projet.
 
-- `01-gitlab-pipeline-overview.png`
-- `02-sonarqube-dashboard.png`
-- `03-trivy-scan-results.png`
-- `04-zap-dast-report.png`
-- `05-kibana-dashboard.png`
-- `06-docker-compose-services.png`
-- `07-kubernetes-workloads.png`
-- `08-secops-bot-alert.png`
-- `09-secops-bot-alarm-workflow.png`
+## Convention de nommage
 
-These screenshots are referenced in the final report as evidence of CI/CD execution, scan results, deployment, and monitoring.
+Utiliser le format suivant :
 
-The `09-secops-bot-alarm-workflow.png` image is referenced by the dedicated bot report. It should show how the alarm works, for example the Telegram alert next to Kibana/Elasticsearch logs containing recent `401` events.
+```text
+NN-description.png
+```
+
+`NN` correspond a l'ordre d'apparition de la capture dans le rapport ou la demonstration.
+
+## Captures recommandees
+
+- `01-pipeline-overview.png` : vue d'ensemble du pipeline CI/CD.
+- `02-sonarqube-issues.png` : resultats ou tableau de bord SonarQube.
+- `03-trivy-results.png` : scan de vulnerabilites realise avec Trivy.
+- `04-zap-dast.png` : rapport DAST genere par OWASP ZAP.
+- `05-kibana-logs.png` : logs ou tableau de bord Kibana.
+- `06-docker-services.png` : etat des services Docker.
+- `07-k8s-workloads.png` : pods, deployments ou services Kubernetes.
+- `08-secops-bot-alert.png` : exemple d'alerte emise par le bot SecOps.
+- `09-incident-workflow.png` : parcours d'alerte et de reponse a incident.
+
+## Bonnes pratiques
+
+- Recadrer les images pour garder uniquement les informations utiles.
+- Masquer les donnees sensibles : jetons, mots de passe, cles, adresses privees ou identifiants.
+- Privilegier le format PNG pour conserver une bonne lisibilite.
+- Donner un nom explicite a chaque fichier afin de faciliter sa reutilisation dans les rapports.
